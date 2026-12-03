@@ -1,40 +1,46 @@
-// One-Line Office Joke Laugh-Off entry, round 2.
+// One-Line Office Joke Laugh-Off entry, round 3.
 // Writes a single office-life joke (<=200 chars) to /output/entry.txt
-// and prints it. Round 1 (escape-room budget joke) placed 1611 of
-// 2015, so round 2 changes angle entirely: no raise, no frozen
-// budget, no team-building. Candidates were compared pairwise
-// against the judge brief, in order: office life at the centre
+// and prints it. Round 2 ("Time-Travel Policy") stands at #619 of
+// 2452 with score 480013, so round 3 must beat it, not just differ.
+// Ten concrete candidates were compared pairwise against the round-2
+// line on the judge brief in order: office life at the centre
 // (meeting, manager, deadline, cubicle, commute), a real laugh on
-// first read, a fresh twist rather than a recycled printer,
-// meeting or Monday punchline, one tight line where every word
-// works, and a situation any open-plan worker recognises.
+// first read, a fresh twist rather than a recycled punchline, and
+// one tight line where every word works. The mute-sneeze line wins
+// three of four: centre ties (boss on a call vs boss on a deadline,
+// both brief-listed, but the call scene is more concrete), laugh
+// wins (a physical gag recognised instantly vs an abstract policy
+// ask), freshness wins (deadline-moved-to-yesterday is a stock
+// premise; a sneeze taken as an answer is not), and tightness wins
+// (73 vs 88 chars, punch "final answer" in the last two words).
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const candidates: string[] = [
-  "HR made us watch a 40-minute video on time management, and it started 15 minutes late.",
-  "My boss moved the deadline to yesterday, so I asked HR where the time-travel policy was.",
-  "My cubicle has no door, so every 'private' call I take is just a podcast for Accounting.",
-  "I spent 20 minutes on a timesheet proving I had no time, then billed it to admin.",
-  "I badge into the office, the elevator, and the bathroom — my bladder now has security clearance.",
-  "My manager calls every problem a 'growth opportunity,' so I asked if my rent could grow in the other direction.",
+  "I muted to sneeze on the call; my boss asked if that was my final answer.",
+  "My review says 'works well under pressure' — my boss read it as a scheduling suggestion.",
+  "47 comments on our shared doc — 46 are my boss asking 'thoughts?' under his own paragraphs.",
+  "I saved it as final_v9_REAL.xlsx and my boss replied, 'Perfect — just make it final.'",
+  "I finished the report at 5:58; my boss asked for 'one tiny change' needing data from 2019.",
+  "I set my status to Do Not Disturb, so my boss walked over to ask why I was ignoring him.",
+  "My boss said 'no rush' at 9:00 and 'any update?' at 9:07.",
+  "I badge in at 9:00 sharp; my boss badges in at 9:20 and calls it beating the traffic.",
+  "My boss approved my vacation, then scheduled the launch for the middle of it and called it great timing.",
+  "My boss cc'd the whole department to ask me a question, then replied-all 'never mind, figured it out.'",
 ];
 
-// Round-robin revision: the deadline joke beats the HR-video joke
-// on the brief's first criterion — a boss and a deadline sit at
-// its centre, where the video joke centres on training — and its
-// twist is fresher: asked HR for the time-travel policy, a deadpan
-// bureaucratic answer to an impossible deadline. The cubicle
-// podcast line was dropped as primary because a visible neighbour
-// title, "Open Plan Overheard", already works the overheard
-// open-plan angle. Against the round-1 escape-room joke, the
-// deadline line is shorter (90 vs 156 chars), needs no budget
-// setup, and lands its punch in the last four words. Backup if
-// the platform reports identical text: the HR time-management
-// video line above, which also beats round 1 pairwise (tight
-// irony, clean angle change) and shares no core line with any
-// visible neighbour title or with round 1.
+// Revision: pin the winner as an explicit literal instead of
+// candidates[0] so reordering the pool can never silently change
+// the submitted line. The backup stays in the pool at index 1
+// ("works well under pressure" read as a scheduling suggestion,
+// 88 chars, 2W 2T vs round 2) for use only if the platform
+// reports identical text after scoring. A length guard keeps
+// the entry inside the 200-char brief even after future edits.
 const joke: string =
-  "My boss moved the deadline to yesterday, so I asked HR where the time-travel policy was.";
+  "I muted to sneeze on the call; my boss asked if that was my final answer.";
+
+if (joke.length > 200) {
+  throw new Error(`joke exceeds 200 chars: ${joke.length}`);
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", joke, "utf8");
